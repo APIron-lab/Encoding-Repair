@@ -1,25 +1,3 @@
-# Python
+dist/
 __pycache__/
-*.py[cod]
-
-# venv
-.venv/
-env/
-venv/
-
-# Django
-db.sqlite3
-*.log
-
-# pytest
-.pytest_cache/
-.cache/
-
-# IDE
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-
-build/
-*.zip
+*.pyc

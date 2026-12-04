@@ -55,6 +55,7 @@ class CandidateResult:
     text: str
     score: float
     had_error: bool
+    bad_ratio: float = 0.0
 
 
 # Auto モードで試行するエンコーディング候補
@@ -62,6 +63,7 @@ AUTO_CANDIDATE_ENCODINGS: List[str] = [
     "utf-8",
     "cp932",    # Windows-31J / Shift_JIS 相当
     "euc_jp",
+    "iso2022_jp",  # メール由来テキスト用。8ビットバイトを含む入力では strict デコードが失敗し、had_error ペナルティで自然に排除される
     "latin1",
 ]
 
@@ -90,26 +92,33 @@ def _score_text(text: str, had_error: bool) -> float:
 
     length = len(text)
     jp_count = 0
+    hw_count = 0
     bad_control = 0
 
     for ch in text:
         code = ord(ch)
-        # ひらがな・カタカナ・漢字・全角カナ
+        # ひらがな・カタカナ・漢字（全角）
         if (
             0x3040 <= code <= 0x309F  # ひらがな
             or 0x30A0 <= code <= 0x30FF  # カタカナ
             or 0x4E00 <= code <= 0x9FFF  # CJK
-            or 0xFF66 <= code <= 0xFF9D  # 半角カナ
         ):
             jp_count += 1
+        elif 0xFF66 <= code <= 0xFF9D:  # 半角カナ
+            # 半角カナは日本語の証拠として数えない。UTF-8 のラテン文字を
+            # cp932 で誤読すると半角カナが大量に現れるため、むしろ
+            # 誤デコードの兆候としてペナルティを与える（実テキストで
+            # 半角カナが支配的になることは稀）。
+            hw_count += 1
         # 制御文字（タブ/改行以外）はペナルティ
         if code < 32 and ch not in ("\t", "\r", "\n"):
             bad_control += 1
 
     jp_ratio = jp_count / length
+    hw_ratio = hw_count / length
     bad_ratio = bad_control / length
 
-    score = jp_ratio - (bad_ratio * 2.0)
+    score = jp_ratio - (bad_ratio * 2.0) - (hw_ratio * 1.0)
     if had_error:
         score -= 0.5
 
@@ -127,7 +136,9 @@ def _try_decode(raw: bytes, encoding: str) -> CandidateResult:
         had_error = True
 
     score = _score_text(text, had_error)
-    return CandidateResult(encoding=encoding, text=text, score=score, had_error=had_error)
+    bad = sum(1 for ch in text if ord(ch) < 32 and ch not in ("\t", "\r", "\n"))
+    bad_ratio = (bad / len(text)) if text else 0.0
+    return CandidateResult(encoding=encoding, text=text, score=score, had_error=had_error, bad_ratio=bad_ratio)
 
 
 def _auto_repair(raw: bytes, target_encoding: str) -> Tuple[str, bool, Optional[str], float, str]:
@@ -159,6 +170,12 @@ def _auto_repair(raw: bytes, target_encoding: str) -> Tuple[str, bool, Optional[
 
     # スコア差で安全判定
     margin = 0.15  # UTF-8 と比べてこれ以上改善していれば変更を採用
+    if not utf8_candidate.had_error and utf8_candidate.bad_ratio == 0.0:
+        # UTF-8 として無欠落・制御文字なしで読める入力は「正常な UTF-8」
+        # である可能性が高い。壊れたデコード（had_error）での上書きは
+        # 一切せず、無欠落の候補でも大きな差がある場合だけ変更する。
+        if best.had_error or best.score <= utf8_candidate.score + 0.35:
+            return utf8_candidate.text, False, "utf-8->" + target_encoding, utf8_candidate.score, "ok"
     if best.encoding == "utf-8" or best.score <= utf8_candidate.score + margin:
         # UTF-8 と大差ないか、UTF-8 が最良 → 変更しない
         return utf8_candidate.text, False, "utf-8->" + target_encoding, utf8_candidate.score, "ok"

@@ -1,0 +1,86 @@
+{"case_id": "A-cp932-000", "path": "A-cp932", "original": "請求書の金額を確認してください。", "raw_bytes_base64": "kL+LgY+RgsyL4Ip6gvCKbZRGgrWCxIKtgr6Cs4KigUI="}
+{"case_id": "A-eucjp-001", "path": "A-eucjp", "original": "請求書の金額を確認してください。", "raw_bytes_base64": "wMG14b3xpM624rPbpPKzzsenpLekxqSvpMCktaSkoaM="}
+{"case_id": "A-iso2022jp-002", "path": "A-iso2022jp", "original": "請求書の金額を確認してください。", "raw_bytes_base64": "GyRCQEE1YT1xJE42YjNbJHIzTkcnJDckRiQvJEAkNSQkISMbKEI="}
+{"case_id": "B-utf8-003", "path": "B-utf8", "original": "請求書の金額を確認してください。", "raw_bytes_base64": "6KuL5rGC5pu444Gu6YeR6aGN44KS56K66KqN44GX44Gm44GP44Gg44GV44GE44CC"}
+{"case_id": "A-cp932-004", "path": "A-cp932", "original": "株式会社サンプル商事 御中", "raw_bytes_base64": "ipSOronvjtCDVIOTg3aDi4+kjpYgjOSShg=="}
+{"case_id": "A-eucjp-005", "path": "A-eucjp", "original": "株式会社サンプル商事 御中", "raw_bytes_base64": "s/S8sLLxvNKltaXzpdel676mu/YguObD5g=="}
+{"case_id": "A-iso2022jp-006", "path": "A-iso2022jp", "original": "株式会社サンプル商事 御中", "raw_bytes_base64": "GyRCM3Q8MDJxPFIlNSVzJVclaz4mO3YbKEIgGyRCOGZDZhsoQg=="}
+{"case_id": "B-utf8-007", "path": "B-utf8", "original": "株式会社サンプル商事 御中", "raw_bytes_base64": "5qCq5byP5Lya56S+44K144Oz44OX44Or5ZWG5LqLIOW+oeS4rQ=="}
+{"case_id": "A-cp932-008", "path": "A-cp932", "original": "納品書番号: INV-2026-001、合計金額は128,000円です。", "raw_bytes_base64": "lFuVaY+RlNSNhjogSU5WLTIwMjYtMDAxgUGNh4x2i+CKeoLNMTI4LDAwMIl+gsWCt4FC"}
+{"case_id": "A-eucjp-009", "path": "A-eucjp", "original": "納品書番号: INV-2026-001、合計金額は128,000円です。", "raw_bytes_base64": "x7zJyr3xyNa55jogSU5WLTIwMjYtMDAxoaK557fXtuKz26TPMTI4LDAwMLHfpMekuaGj"}
+{"case_id": "A-iso2022jp-010", "path": "A-iso2022jp", "original": "納品書番号: INV-2026-001、合計金額は128,000円です。", "raw_bytes_base64": "GyRCRzxJSj1xSFY5ZhsoQjogSU5WLTIwMjYtMDAxGyRCISI5ZzdXNmIzWyRPGyhCMTI4LDAwMBskQjFfJEckOSEjGyhC"}
+{"case_id": "B-utf8-011", "path": "B-utf8", "original": "納品書番号: INV-2026-001、合計金額は128,000円です。", "raw_bytes_base64": "57SN5ZOB5pu455Wq5Y+3OiBJTlYtMjAyNi0wMDHjgIHlkIjoqIjph5HpoY3jga8xMjgsMDAw5YaG44Gn44GZ44CC"}
+{"case_id": "A-cp932-012", "path": "A-cp932", "original": "データ移行の際、文字コードの変換にご注意ください。", "raw_bytes_base64": "g2aBW4NeiNqNc4LMjduBQZW2jpqDUoFbg2iCzJXPireCyYKyko2I04Ktgr6Cs4KigUI="}
+{"case_id": "A-eucjp-013", "path": "A-eucjp", "original": "データ移行の際、文字コードの変換にご注意ください。", "raw_bytes_base64": "pcehvKW/sNy51KTOut2hosq4u/qls6G8pcmkzsrRtLmky6S0w+2w1aSvpMCktaSkoaM="}
+{"case_id": "A-iso2022jp-014", "path": "A-iso2022jp", "original": "データ移行の際、文字コードの変換にご注意ください。", "raw_bytes_base64": "GyRCJUchPCU/MFw5VCROOl0hIko4O3olMyE8JUkkTkpRNDkkSyQ0Q20wVSQvJEAkNSQkISMbKEI="}
+{"case_id": "B-utf8-015", "path": "B-utf8", "original": "データ移行の際、文字コードの変換にご注意ください。", "raw_bytes_base64": "44OH44O844K/56e76KGM44Gu6Zqb44CB5paH5a2X44Kz44O844OJ44Gu5aSJ5o+b44Gr44GU5rOo5oSP44GP44Gg44GV44GE44CC"}
+{"case_id": "A-cp932-016", "path": "A-cp932", "original": "顧客マスタを取り込みました。件数は3,452件です。", "raw_bytes_base64": "jNqLcYN9g1iDXoLwjuaC6I2egt2C3IK1gr2BQoyPkJSCzTMsNDUyjI+CxYK3gUI="}
+{"case_id": "A-eucjp-017", "path": "A-eucjp", "original": "顧客マスタを取り込みました。件数は3,452件です。", "raw_bytes_base64": "uNy10qXepbmlv6TyvOik6rn+pN+k3qS3pL+ho7fvv/SkzzMsNDUyt++kx6S5oaM="}
+{"case_id": "A-iso2022jp-018", "path": "A-iso2022jp", "original": "顧客マスタを取り込みました。件数は3,452件です。", "raw_bytes_base64": "GyRCOFw1UiVeJTklPyRyPGgkajl+JF8kXiQ3JD8hIzdvP3QkTxsoQjMsNDUyGyRCN28kRyQ5ISMbKEI="}
+{"case_id": "B-utf8-019", "path": "B-utf8", "original": "顧客マスタを取り込みました。件数は3,452件です。", "raw_bytes_base64": "6aGn5a6i44Oe44K544K/44KS5Y+W44KK6L6844G/44G+44GX44Gf44CC5Lu25pWw44GvMyw0NTLku7bjgafjgZnjgII="}
+{"case_id": "A-cp932-020", "path": "A-cp932", "original": "東京は日本の首都であり、最大の都市である。", "raw_bytes_base64": "k4yLnoLNk/qWe4LMjvGTc4LFgqCC6IFBjcWR5YLMk3OOc4LFgqCC6YFC"}
+{"case_id": "A-eucjp-021", "path": "A-eucjp", "original": "東京は日本の首都であり、最大の都市である。", "raw_bytes_base64": "xey1/qTPxvzL3KTOvPPF1KTHpKKk6qGiusfC56TOxdS71KTHpKKk66Gj"}
+{"case_id": "A-iso2022jp-022", "path": "A-iso2022jp", "original": "東京は日本の首都であり、最大の都市である。", "raw_bytes_base64": "GyRCRWw1fiRPRnxLXCROPHNFVCRHJCIkaiEiOkdCZyRORVQ7VCRHJCIkayEjGyhC"}
+{"case_id": "B-utf8-023", "path": "B-utf8", "original": "東京は日本の首都であり、最大の都市である。", "raw_bytes_base64": "5p2x5Lqs44Gv5pel5pys44Gu6aaW6YO944Gn44GC44KK44CB5pyA5aSn44Gu6YO95biC44Gn44GC44KL44CC"}
+{"case_id": "A-cp932-024", "path": "A-cp932", "original": "高橋さんと斉藤さんが会議に出席します。", "raw_bytes_base64": "jYKLtIKzgvGCxpDEk6GCs4LxgqqJ74tjgsmPb5DIgrWC3IK3gUI="}
+{"case_id": "A-eucjp-025", "path": "A-eucjp", "original": "高橋さんと斉藤さんが会議に出席します。", "raw_bytes_base64": "ueK2tqS1pPOkyMDGxqOktaTzpKyy8bXEpMu90MDKpLek3qS5oaM="}
+{"case_id": "A-iso2022jp-026", "path": "A-iso2022jp", "original": "高橋さんと斉藤さんが会議に出席します。", "raw_bytes_base64": "GyRCOWI2NiQ1JHMkSEBGRiMkNSRzJCwycTVEJEs9UEBKJDckXiQ5ISMbKEI="}
+{"case_id": "B-utf8-027", "path": "B-utf8", "original": "高橋さんと斉藤さんが会議に出席します。", "raw_bytes_base64": "6auY5qmL44GV44KT44Go5paJ6Jek44GV44KT44GM5Lya6K2w44Gr5Ye65bit44GX44G+44GZ44CC"}
+{"case_id": "A-cp932-028", "path": "A-cp932", "original": "①②③の手順に従って、ファイルを保存してください。", "raw_bytes_base64": "h0CHQYdCgsyO6I+HgsmPXYLBgsSBQYN0g0CDQ4OLgvCV25G2grWCxIKtgr6Cs4KigUI="}
+{"case_id": "B-utf8-029", "path": "B-utf8", "original": "①②③の手順に従って、ファイルを保存してください。", "raw_bytes_base64": "4pGg4pGh4pGi44Gu5omL6aCG44Gr5b6T44Gj44Gm44CB44OV44Kh44Kk44Or44KS5L+d5a2Y44GX44Gm44GP44Gg44GV44GE44CC"}
+{"case_id": "A-cp932-030", "path": "A-cp932", "original": "カタカナとひらがなと漢字が混在する文章です。", "raw_bytes_base64": "g0qDXoNKg2mCxoLQgueCqoLIgsaKv46agqqNrI3dgreC6ZW2j82CxYK3gUI="}
+{"case_id": "A-eucjp-031", "path": "A-eucjp", "original": "カタカナとひらがなと漢字が混在する文章です。", "raw_bytes_base64": "paulv6WrpcqkyKTSpOmkrKTKpMi0wbv6pKy6rrrfpLmk68q4vs+kx6S5oaM="}
+{"case_id": "A-iso2022jp-032", "path": "A-iso2022jp", "original": "カタカナとひらがなと漢字が混在する文章です。", "raw_bytes_base64": "GyRCJSslPyUrJUokSCRSJGkkLCRKJEg0QTt6JCw6LjpfJDkka0o4Pk8kRyQ5ISMbKEI="}
+{"case_id": "B-utf8-033", "path": "B-utf8", "original": "カタカナとひらがなと漢字が混在する文章です。", "raw_bytes_base64": "44Kr44K/44Kr44OK44Go44Gy44KJ44GM44Gq44Go5ryi5a2X44GM5re35Zyo44GZ44KL5paH56ug44Gn44GZ44CC"}
+{"case_id": "A-cp932-034", "path": "A-cp932", "original": "メールアドレスと電話番号は個人情報に該当します。", "raw_bytes_base64": "g4GBW4OLg0GDaIOMg1iCxpNkmGKU1I2Ggs2MwpBsj+6V8YLJilmTloK1gtyCt4FC"}
+{"case_id": "A-eucjp-035", "path": "A-eucjp", "original": "メールアドレスと電話番号は個人情報に該当します。", "raw_bytes_base64": "peGhvKXrpaKlyaXspbmkyMXFz8PI1rnmpM+4xL/NvvDK86TLs7rF9qS3pN6kuaGj"}
+{"case_id": "A-iso2022jp-036", "path": "A-iso2022jp", "original": "メールアドレスと電話番号は個人情報に該当します。", "raw_bytes_base64": "GyRCJWEhPCVrJSIlSSVsJTkkSEVFT0NIVjlmJE84RD9NPnBKcyRLMzpFdiQ3JF4kOSEjGyhC"}
+{"case_id": "B-utf8-037", "path": "B-utf8", "original": "メールアドレスと電話番号は個人情報に該当します。", "raw_bytes_base64": "44Oh44O844Or44Ki44OJ44Os44K544Go6Zu76Kmx55Wq5Y+344Gv5YCL5Lq65oOF5aCx44Gr6Kmy5b2T44GX44G+44GZ44CC"}
+{"case_id": "A-cp932-038", "path": "A-cp932", "original": "在庫が不足しています。発注をお願いします。", "raw_bytes_base64": "jd2MyYKqlXORq4K1gsSCooLcgreBQpStko2C8IKoiuiCooK1gtyCt4FC"}
+{"case_id": "A-eucjp-039", "path": "A-eucjp", "original": "在庫が不足しています。発注をお願いします。", "raw_bytes_base64": "ut+4y6SsydTCraS3pMakpKTepLmho8ivw+2k8qSqtOqkpKS3pN6kuaGj"}
+{"case_id": "A-iso2022jp-040", "path": "A-iso2022jp", "original": "在庫が不足しています。発注をお願いします。", "raw_bytes_base64": "GyRCOl84SyQsSVRCLSQ3JEYkJCReJDkhI0gvQ20kciQqNGokJCQ3JF4kOSEjGyhC"}
+{"case_id": "B-utf8-041", "path": "B-utf8", "original": "在庫が不足しています。発注をお願いします。", "raw_bytes_base64": "5Zyo5bqr44GM5LiN6Laz44GX44Gm44GE44G+44GZ44CC55m65rOo44KS44GK6aGY44GE44GX44G+44GZ44CC"}
+{"case_id": "A-cp932-042", "path": "A-cp932", "original": "令和八年十一月二十九日 締切厳守", "raw_bytes_base64": "l9+YYZSqlE6PXIjqjI6T8Y9ci+OT+iCS95DYjLWO5w=="}
+{"case_id": "A-eucjp-043", "path": "A-eucjp", "original": "令和八年十一月二十九日 締切厳守", "raw_bytes_base64": "zuHPwsisx6+9vbDst+7G8729tuXG/CDE+cDauLe86Q=="}
+{"case_id": "A-iso2022jp-044", "path": "A-iso2022jp", "original": "令和八年十一月二十九日 締切厳守", "raw_bytes_base64": "GyRCTmFPQkgsRy89PTBsN25Gcz09NmVGfBsoQiAbJEJEeUBaODc8aRsoQg=="}
+{"case_id": "B-utf8-045", "path": "B-utf8", "original": "令和八年十一月二十九日 締切厳守", "raw_bytes_base64": "5Luk5ZKM5YWr5bm05Y2B5LiA5pyI5LqM5Y2B5Lmd5pelIOe3oOWIh+WOs+WuiA=="}
+{"case_id": "A-cp932-046", "path": "A-cp932", "original": "半角ｶﾀｶﾅを含むレガシーなデータです。", "raw_bytes_base64": "lLyKcLbAtsWC8Ircgt6DjINLg1aBW4LIg2aBW4NegsWCt4FC"}
+{"case_id": "A-eucjp-047", "path": "A-eucjp", "original": "半角ｶﾀｶﾅを含むレガシーなデータです。", "raw_bytes_base64": "yL6z0Y62jsCOto7FpPK03qTgpeylrKW3obykyqXHobylv6THpLmhow=="}
+{"case_id": "B-utf8-048", "path": "B-utf8", "original": "半角ｶﾀｶﾅを含むレガシーなデータです。", "raw_bytes_base64": "5Y2K6KeS7722776A7722776F44KS5ZCr44KA44Os44Ks44K344O844Gq44OH44O844K/44Gn44GZ44CC"}
+{"case_id": "A-cp932-049", "path": "A-cp932", "original": "「引用符」と【括弧】を含むテキスト。", "raw_bytes_base64": "gXWI+JdwlYSBdoLGgXmKh4zKgXqC8Ircgt6DZYNMg1iDZ4FC"}
+{"case_id": "A-eucjp-050", "path": "A-eucjp", "original": "「引用符」と【括弧】を含むテキスト。", "raw_bytes_base64": "odaw+s3RyeSh16TIodqz57jModuk8rTepOClxqWtpbmlyKGj"}
+{"case_id": "A-iso2022jp-051", "path": "A-iso2022jp", "original": "「引用符」と【括弧】を含むテキスト。", "raw_bytes_base64": "GyRCIVYwek1RSWQhVyRIIVozZzhMIVskcjReJGAlRiUtJTklSCEjGyhC"}
+{"case_id": "B-utf8-052", "path": "B-utf8", "original": "「引用符」と【括弧】を含むテキスト。", "raw_bytes_base64": "44CM5byV55So56ym44CN44Go44CQ5ous5byn44CR44KS5ZCr44KA44OG44Kt44K544OI44CC"}
+{"case_id": "A-cp932-053", "path": "A-cp932", "original": "パスワードを変更しました。次回ログイン時に入力してください。", "raw_bytes_base64": "g3CDWIOPgVuDaILwlc+NWIK1gtyCtYK9gUKOn4nxg42DT4NDg5OOnoLJk/yXzYK1gsSCrYK+grOCooFC"}
+{"case_id": "A-eucjp-054", "path": "A-eucjp", "original": "パスワードを変更しました。次回ログイン時に入力してください。", "raw_bytes_base64": "pdGluaXvobylyaTyytG5uaS3pN6kt6S/oaO8obLzpe2lsKWkpfO7/qTLxv7Oz6S3pMakr6TApLWkpKGj"}
+{"case_id": "A-iso2022jp-055", "path": "A-iso2022jp", "original": "パスワードを変更しました。次回ログイン時に入力してください。", "raw_bytes_base64": "GyRCJVElOSVvITwlSSRySlE5OSQ3JF4kNyQ/ISM8ITJzJW0lMCUkJXM7fiRLRn5OTyQ3JEYkLyRAJDUkJCEjGyhC"}
+{"case_id": "B-utf8-056", "path": "B-utf8", "original": "パスワードを変更しました。次回ログイン時に入力してください。", "raw_bytes_base64": "44OR44K544Ov44O844OJ44KS5aSJ5pu044GX44G+44GX44Gf44CC5qyh5Zue44Ot44Kw44Kk44Oz5pmC44Gr5YWl5Yqb44GX44Gm44GP44Gg44GV44GE44CC"}
+{"case_id": "A-cp932-057", "path": "A-cp932", "original": "売上レポート（月次）を作成しました。", "raw_bytes_base64": "lISP44OMg3yBW4NngWmMjo6fgWqC8I3skKyCtYLcgrWCvYFC"}
+{"case_id": "A-eucjp-058", "path": "A-eucjp", "original": "売上レポート（月次）を作成しました。", "raw_bytes_base64": "x+S+5aXspd2hvKXIocq37ryhocuk8rruwK6kt6TepLekv6Gj"}
+{"case_id": "A-iso2022jp-059", "path": "A-iso2022jp", "original": "売上レポート（月次）を作成しました。", "raw_bytes_base64": "GyRCR2Q+ZSVsJV0hPCVIIUo3bjwhIUskcjpuQC4kNyReJDckPyEjGyhC"}
+{"case_id": "B-utf8-060", "path": "B-utf8", "original": "売上レポート（月次）を作成しました。", "raw_bytes_base64": "5aOy5LiK44Os44Od44O844OI77yI5pyI5qyh77yJ44KS5L2c5oiQ44GX44G+44GX44Gf44CC"}
+{"case_id": "A-cp932-061", "path": "A-cp932", "original": "エラーが発生しました。管理者にお問い合わせください。", "raw_bytes_base64": "g0eDiYFbgqqUrZC2grWC3IK1gr2BQorHl52O0oLJgqiW4oKijYeC7YK5gq2CvoKzgqKBQg=="}
+{"case_id": "A-eucjp-062", "path": "A-eucjp", "original": "エラーが発生しました。管理者にお問い合わせください。", "raw_bytes_base64": "pail6aG8pKzIr8C4pLek3qS3pL+ho7TJzf281KTLpKrM5KSkueek76S7pK+kwKS1pKShow=="}
+{"case_id": "A-iso2022jp-063", "path": "A-iso2022jp", "original": "エラーが発生しました。管理者にお問い合わせください。", "raw_bytes_base64": "GyRCJSglaSE8JCxIL0A4JDckXiQ3JD8hIzRJTX08VCRLJCpMZCQkOWckbyQ7JC8kQCQ1JCQhIxsoQg=="}
+{"case_id": "B-utf8-064", "path": "B-utf8", "original": "エラーが発生しました。管理者にお問い合わせください。", "raw_bytes_base64": "44Ko44Op44O844GM55m655Sf44GX44G+44GX44Gf44CC566h55CG6ICF44Gr44GK5ZWP44GE5ZCI44KP44Gb44GP44Gg44GV44GE44CC"}
+{"case_id": "A-cp932-065", "path": "A-cp932", "original": "日本語のテキストを正しく処理することは重要です。", "raw_bytes_base64": "k/qWe4zqgsyDZYNMg1iDZ4LwkLOCtYKtj4iXnYK3gumCsYLGgs2PZJd2gsWCt4FC"}
+{"case_id": "A-eucjp-066", "path": "A-eucjp", "original": "日本語のテキストを正しく処理することは重要です。", "raw_bytes_base64": "xvzL3LjspM6lxqWtpbmlyKTywLWkt6SvvejN/aS5pOuks6TIpM+9xc3XpMekuaGj"}
+{"case_id": "A-iso2022jp-067", "path": "A-iso2022jp", "original": "日本語のテキストを正しく処理することは重要です。", "raw_bytes_base64": "GyRCRnxLXDhsJE4lRiUtJTklSCRyQDUkNyQvPWhNfSQ5JGskMyRIJE89RU1XJEckOSEjGyhC"}
+{"case_id": "B-utf8-068", "path": "B-utf8", "original": "日本語のテキストを正しく処理することは重要です。", "raw_bytes_base64": "5pel5pys6Kqe44Gu44OG44Kt44K544OI44KS5q2j44GX44GP5Yem55CG44GZ44KL44GT44Go44Gv6YeN6KaB44Gn44GZ44CC"}
+{"case_id": "A-cp932-069", "path": "A-cp932", "original": "旧システムからの移行データを検証しています。", "raw_bytes_base64": "i4yDVoNYg2WDgIKpgueCzIjajXODZoFbg16C8Iyfj9iCtYLEgqKC3IK3gUI="}
+{"case_id": "A-eucjp-070", "path": "A-eucjp", "original": "旧システムからの移行データを検証しています。", "raw_bytes_base64": "teylt6W5pcal4KSrpOmkzrDcudSlx6G8pb+k8rihvtqkt6TGpKSk3qS5oaM="}
+{"case_id": "A-iso2022jp-071", "path": "A-iso2022jp", "original": "旧システムからの移行データを検証しています。", "raw_bytes_base64": "GyRCNWwlNyU5JUYlYCQrJGkkTjBcOVQlRyE8JT8kcjghPlokNyRGJCQkXiQ5ISMbKEI="}
+{"case_id": "B-utf8-072", "path": "B-utf8", "original": "旧システムからの移行データを検証しています。", "raw_bytes_base64": "5pen44K344K544OG44Og44GL44KJ44Gu56e76KGM44OH44O844K/44KS5qSc6Ki844GX44Gm44GE44G+44GZ44CC"}
+{"case_id": "A-cp932-073", "path": "A-cp932", "original": "※注意事項：このファイルはShift_JISで保存されています。", "raw_bytes_base64": "gaaSjYjTjpaNgIFGgrGCzIN0g0CDQ4OLgs1TaGlmdF9KSVOCxZXbkbaCs4LqgsSCooLcgreBQg=="}
+{"case_id": "A-eucjp-074", "path": "A-eucjp", "original": "※注意事項：このファイルはShift_JISで保存されています。", "raw_bytes_base64": "oqjD7bDVu/a54KGnpLOkzqXVpaGlpKXrpM9TaGlmdF9KSVOkx8rdwriktaTspMakpKTepLmhow=="}
+{"case_id": "A-iso2022jp-075", "path": "A-iso2022jp", "original": "※注意事項：このファイルはShift_JISで保存されています。", "raw_bytes_base64": "GyRCIihDbTBVO3Y5YCEnJDMkTiVVJSElJCVrJE8bKEJTaGlmdF9KSVMbJEIkR0pdQjgkNSRsJEYkJCReJDkhIxsoQg=="}
+{"case_id": "B-utf8-076", "path": "B-utf8", "original": "※注意事項：このファイルはShift_JISで保存されています。", "raw_bytes_base64": "4oC75rOo5oSP5LqL6aCF77ya44GT44Gu44OV44Kh44Kk44Or44GvU2hpZnRfSklT44Gn5L+d5a2Y44GV44KM44Gm44GE44G+44GZ44CC"}
+{"case_id": "D-latin1-077", "path": "D-latin1", "original": "Café résumé naïve, déjà vu", "raw_bytes_base64": "Q2Fm6SBy6XN1bekgbmHvdmUsIGTpauAgdnU="}
+{"case_id": "B-utf8-078", "path": "B-utf8", "original": "Café résumé naïve, déjà vu", "raw_bytes_base64": "Q2Fmw6kgcsOpc3Vtw6kgbmHDr3ZlLCBkw6lqw6AgdnU="}
+{"case_id": "D-latin1-079", "path": "D-latin1", "original": "Zürich Hauptbahnhof, Gleis 7", "raw_bytes_base64": "WvxyaWNoIEhhdXB0YmFobmhvZiwgR2xlaXMgNw=="}
+{"case_id": "B-utf8-080", "path": "B-utf8", "original": "Zürich Hauptbahnhof, Gleis 7", "raw_bytes_base64": "WsO8cmljaCBIYXVwdGJhaG5ob2YsIEdsZWlzIDc="}
+{"case_id": "D-latin1-081", "path": "D-latin1", "original": "Señor López, ¿cómo está usted?", "raw_bytes_base64": "U2Xxb3IgTPNwZXosIL9j821vIGVzdOEgdXN0ZWQ/"}
+{"case_id": "B-utf8-082", "path": "B-utf8", "original": "Señor López, ¿cómo está usted?", "raw_bytes_base64": "U2XDsW9yIEzDs3Bleiwgwr9jw7NtbyBlc3TDoSB1c3RlZD8="}
+{"case_id": "C-ascii-083", "path": "C-ascii", "original": "Invoice total: 128000 JPY, due 2026-12-15.", "raw_bytes_base64": "SW52b2ljZSB0b3RhbDogMTI4MDAwIEpQWSwgZHVlIDIwMjYtMTItMTUu"}
+{"case_id": "C-ascii-084", "path": "C-ascii", "original": "user_id,name,email,signup_date", "raw_bytes_base64": "dXNlcl9pZCxuYW1lLGVtYWlsLHNpZ251cF9kYXRl"}
+{"case_id": "C-ascii-085", "path": "C-ascii", "original": "The quick brown fox jumps over the lazy dog.", "raw_bytes_base64": "VGhlIHF1aWNrIGJyb3duIGZveCBqdW1wcyBvdmVyIHRoZSBsYXp5IGRvZy4="}
