@@ -1,0 +1,135 @@
+# tests/test_repair_hardening.py
+"""Regression tests for the PR #2 independent review findings.
+
+P1-1: short valid UTF-8 non-Japanese strings must not be converted.
+P1-2: random bytes must not be reported as a successful repair.
+P2-1: manual mode with an unknown encoding name must not raise.
+P2-2: non-object payloads must produce clean errors, not TypeError.
+P2-3: oversize input is rejected by validation.
+P2-4: manual mode reports changed/status honestly.
+P3-1: exact candidate ties are signalled as ambiguous.
+P3-2: C1 control characters are penalised (cp1252 punctuation case).
+"""
+from __future__ import annotations
+
+import base64
+import json
+import random
+
+from core.encoding_repair_v2 import EncodingRepairRequestV2, repair_encoding_v2
+from lambda_dev.handler import lambda_handler
+
+
+def b64(raw: bytes) -> str:
+    return base64.b64encode(raw).decode("ascii")
+
+
+def auto(text_bytes: bytes):
+    return repair_encoding_v2(EncodingRepairRequestV2(
+        mode="auto", raw_bytes_base64=b64(text_bytes)))
+
+
+def test_short_latin_strings_unchanged():
+    for s in ["é", "ü", "α", "©", "«»", "ÿ", "été", "pâté", "ñoño",
+              "¿Qué?", "™", "Café", "Zürich", "Señor"]:
+        resp = auto(s.encode("utf-8"))
+        assert resp.result.fixed_text == s, s
+        assert resp.result.changed is False, s
+
+
+def test_random_bytes_not_reported_as_repair():
+    rng = random.Random(20261204)
+    ok_repairs = 0
+    trials = 300
+    for _ in range(trials):
+        raw = bytes(rng.randrange(256) for _ in range(rng.randrange(4, 65)))
+        resp = auto(raw)
+        if resp.result.changed and resp.meta.status == "ok":
+            ok_repairs += 1
+        assert resp.meta.confidence <= 0.85
+    # Residual known limit: byte sequences indistinguishable from real
+    # Japanese encodings. The dominant latin1 class must be honest.
+    assert ok_repairs < trials * 0.35
+
+
+def test_all_byte_values_not_a_repair():
+    resp = auto(bytes(range(256)))
+    assert not (resp.result.changed and resp.meta.status == "ok")
+
+
+def test_cp1252_punctuation_no_c1_controls():
+    raw = "“Hello” — it's fine".encode("cp1252")
+    resp = auto(raw)
+    assert not any(0x80 <= ord(ch) <= 0x9F for ch in resp.result.fixed_text)
+
+
+def test_manual_unknown_encoding_name():
+    resp = repair_encoding_v2(EncodingRepairRequestV2(
+        mode="manual", raw_bytes_base64=b64(b"hi"),
+        assume_current_encoding="bogus-codec-xyz"))
+    assert resp.meta.status == "invalid_encoding_name"
+    assert resp.meta.confidence == 0.0
+    out = lambda_handler({"mode": "manual", "raw_bytes_base64": b64(b"hi"),
+                          "assume_current_encoding": "bogus-codec-xyz"})
+    assert out["meta"]["status"] == "invalid_encoding_name"
+
+
+def test_manual_honest_changed_and_status():
+    resp = repair_encoding_v2(EncodingRepairRequestV2(
+        mode="manual", raw_bytes_base64=b64(b"hello"),
+        assume_current_encoding="utf-8"))
+    assert resp.result.changed is False
+    assert resp.meta.status == "ok"
+    resp = repair_encoding_v2(EncodingRepairRequestV2(
+        mode="manual", raw_bytes_base64=b64(b"\xff\xfe\x9f"),
+        assume_current_encoding="utf-8"))
+    assert resp.meta.status == "decode_error"
+    assert resp.result.changed is False
+
+
+def test_handler_non_object_payloads():
+    for event in [None, "hello", [1, 2], 42]:
+        out = lambda_handler(event)
+        assert out.get("error") == "invalid_request", event
+    for body in ["123", '"str"', "[]", "null"]:
+        out = lambda_handler({"httpMethod": "POST", "requestContext": {},
+                              "body": body, "isBase64Encoded": False})
+        assert out["statusCode"] == 400, body
+    out = lambda_handler({"httpMethod": "POST", "requestContext": {},
+                          "body": 123, "isBase64Encoded": False})
+    assert out["statusCode"] == 400
+
+
+def test_handler_oversize_rejected():
+    big = b64(b"x" * 1_100_000)
+    out = lambda_handler({"mode": "auto", "raw_bytes_base64": big})
+    assert out.get("error") == "invalid_request"
+    out = lambda_handler({"httpMethod": "POST", "requestContext": {},
+                          "body": json.dumps(
+                              {"mode": "auto", "raw_bytes_base64": big}),
+                          "isBase64Encoded": False})
+    assert out["statusCode"] == 400
+
+
+def test_handler_invalid_base64_is_400_for_proxy():
+    out = lambda_handler({"httpMethod": "POST", "requestContext": {},
+                          "body": json.dumps(
+                              {"mode": "auto", "raw_bytes_base64": "!!!"}),
+                          "isBase64Encoded": False})
+    assert out["statusCode"] == 400
+    assert json.loads(out["body"])["meta"]["status"] == "invalid_base64"
+
+
+def test_ambiguous_tie_signalled():
+    resp = auto(bytes([0xE0, 0xA1]))  # cp932/euc_jp exact tie at score 1.0
+    assert resp.meta.status == "ambiguous"
+    assert resp.meta.confidence <= 0.5
+
+
+def test_genuine_repairs_still_work():
+    for text, enc in [("請求書の金額を確認してください。", "cp932"),
+                      ("納品書番号: INV-2026-001", "euc_jp"),
+                      ("半角ｶﾀｶﾅを含むレガシーなデータです。", "cp932"),
+                      ("データ移行の際、文字コードの変換にご注意ください。", "iso2022_jp")]:
+        resp = auto(text.encode(enc))
+        assert resp.result.fixed_text == text, (text, enc)

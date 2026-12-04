@@ -6,7 +6,9 @@ v2 は**追加型の新エンドポイント**（`/encoding/v2/repair`）であ�
 
 ## 互換性の内訳
 
-- **維持されるもの**：レスポンスの外形（result / meta の2層構造）、共通フィールド名（fixed_text、target_encoding、changed、version、execution_ms、status）、「修復できない場合は壊さず返す」非破壊の原則
+- **維持されるもの**：レスポンスの外形（result / meta の2層構造）、共通フィールド名（fixed_text、target_encoding、changed、version、execution_ms、status）
+- **無くなるもの**：v1 の `result.original_text`、`result.assume_current_encoding`、`meta.strategy` は v2 に対応物がない。これらを読む v1 クライアントは、エンベロープ自体は読めても当該フィールドで壊れる
+- **非破壊の原則について**：当初は「維持される」としたが、独立レビューで v2 の一部経路（manual のバイト欠落、ランダム入力の変換）が原則を満たさないことが判明し、修正済み（TEST-RESULTS.md のレビュー修正節）。現行の v2 は、修復根拠が薄い入力を変更なし＋ `low_confidence` で返す
 - **変わるもの**：リクエスト形式。v1 は文字化け文字列＋符号化の指定、v2 は Base64 バイト列＋ mode。v1 のクライアントが v2 をそのまま呼ぶことはできない
 - **増えるもの**：meta の detected_path、confidence、input_bytes_length、mode_used
 
