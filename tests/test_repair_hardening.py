@@ -133,3 +133,28 @@ def test_genuine_repairs_still_work():
                       ("データ移行の際、文字コードの変換にご注意ください。", "iso2022_jp")]:
         resp = auto(text.encode(enc))
         assert resp.result.fixed_text == text, (text, enc)
+
+
+def test_greek_words_unchanged():
+    # Re-review residual of P1-1: >=3 EUC kanji collisions, no kana.
+    for s in ["αβγ", "αβγδ", "Ωμέγα"]:
+        resp = auto(s.encode("utf-8"))
+        assert resp.result.fixed_text == s, s
+        assert resp.result.changed is False, s
+
+
+def test_halfwidth_kana_only_cp932():
+    # Re-review N1: pure halfwidth-katakana CP932 must not become
+    # EUC-JP kanji.
+    for s in ["ｶﾀｶﾅﾀﾞｹ", "ﾊﾝｶｸ"]:
+        resp = auto(s.encode("cp932"))
+        assert resp.result.fixed_text == s, s
+        assert resp.result.changed is True, s
+
+
+def test_short_cp1252_words_unchanged():
+    # Re-review N2: short cp1252 words whose bytes pair into kanji.
+    for s in ["élève"]:
+        resp = auto(s.encode("cp1252"))
+        assert resp.result.fixed_text == s, s
+        assert resp.result.changed is False, s

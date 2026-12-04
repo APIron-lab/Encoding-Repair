@@ -1,6 +1,6 @@
 # 現行実装（v1）と開発版（v2）の機能差分
 
-対象：現行 `core/encoding_repair.py`（version 0.2.0）／開発版 `core/encoding_repair_v2.py`（version 2.0.0、SHA256 `555f2fd3d68e54f89a96cc941e811ced1819ab2dbf59f0a939cb6710152c5773`）
+対象：現行 `core/encoding_repair.py`（version 0.2.0）／開発版 `core/encoding_repair_v2.py`（version 2.0.0、SHA256 `2a51c65371eefd024f8136f6fc1154bf90361ced4bd0150f812b0f7fbba9859f`）
 
 ## 契約の差分
 

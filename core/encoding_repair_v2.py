@@ -155,6 +155,29 @@ def _hw_count(text: str) -> int:
     return sum(1 for ch in text if 0xFF66 <= ord(ch) <= 0xFF9D)
 
 
+def _kana_count(text: str) -> int:
+    """ひらがな・全角カタカナの文字数（半角カナは含まない）。"""
+    return sum(
+        1 for ch in text
+        if 0x3040 <= ord(ch) <= 0x309F or 0x30A0 <= ord(ch) <= 0x30FF
+    )
+
+
+def _is_plausible_text(candidate) -> bool:
+    """誤りのないデコードで、文字が支配的な「文章らしい」候補か。
+
+    短いラテン／ギリシャ文字の単語は、バイト列が日本語のレガシー
+    符号化としても偶然読めてしまう。文章らしい代替候補がある
+    場合は、そちらを正とするための判定。
+    """
+    if candidate is None or candidate.had_error or not candidate.text:
+        return False
+    if candidate.bad_ratio > 0.0:
+        return False
+    letters = sum(1 for ch in candidate.text if ch.isalpha())
+    return letters >= 2 and letters / len(candidate.text) >= 0.7
+
+
 def _try_decode(raw: bytes, encoding: str) -> CandidateResult:
     """指定エンコーディングでデコードし、スコア付き候補として返す。"""
     had_error = False
@@ -210,6 +233,7 @@ def _auto_repair(raw: bytes, target_encoding: str) -> Tuple[str, bool, Optional[
             and not best.had_error
             and best.score > utf8_candidate.score + 0.35
             and _jp_count(best.text) >= 3
+            and _kana_count(best.text) >= 1
         ):
             score = best.score
             if _jp_count(best.text) < 8:
@@ -221,6 +245,35 @@ def _auto_repair(raw: bytes, target_encoding: str) -> Tuple[str, bool, Optional[
     if best.encoding == "utf-8" or best.score <= utf8_candidate.score + margin:
         # UTF-8 と大差ないか、UTF-8 が最良 → 変更しない
         return utf8_candidate.text, False, "utf-8->" + target_encoding, utf8_candidate.score, "ok"
+
+    # 半角カナの優先：CP932 の半角カナ列は EUC-JP の漢字としても
+    # 読めてしまうが、半角カナが支配的で誤りのない CP932 候補が
+    # ある場合はそちらが本来の読みである可能性が高い。
+    cp932_candidate = next((c for c in candidates
+                            if c.encoding == "cp932"), None)
+    if (
+        best.encoding == "euc_jp"
+        and _kana_count(best.text) == 0
+        and cp932_candidate is not None
+        and not cp932_candidate.had_error
+        and cp932_candidate.text
+        and _hw_count(cp932_candidate.text) / len(cp932_candidate.text) >= 0.5
+    ):
+        return (cp932_candidate.text, True,
+                f"cp932->{target_encoding}", 0.6, "ok")
+
+    # 文章らしい代替候補の保護：UTF-8／cp1252 として誤りなく
+    # 文章らしく読める入力を、かなを含まない日本語候補で
+    # 上書きしない（短い西欧・ギリシャ文字の単語の誤変換防止）。
+    if best.encoding in ("cp932", "euc_jp", "iso2022_jp") \
+            and _kana_count(best.text) == 0:
+        for alt in (utf8_candidate,
+                    next((c for c in candidates
+                          if c.encoding == "cp1252"), None)):
+            if alt is not None and _is_plausible_text(alt):
+                return (alt.text, False,
+                        f"{alt.encoding}->{target_encoding}",
+                        alt.score, "ok")
 
     # 勝者自身の健全性：制御文字を多く含むデコード結果は、どの符号化
     # でも「修復されたテキスト」とはみなさない（全バイト値のような
