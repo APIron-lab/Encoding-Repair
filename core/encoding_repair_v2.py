@@ -183,7 +183,19 @@ def _is_plausible_text(candidate) -> bool:
     if candidate.bad_ratio > 0.0:
         return False
     letters = sum(1 for ch in candidate.text if ch.isalpha())
-    return letters >= 2 and letters / len(candidate.text) >= 0.7
+    if letters < 2 or letters / len(candidate.text) < 0.7:
+        return False
+    ordinary_punct = set(" \t.,;:!?'\"-()")
+    symbols = sum(1 for ch in candidate.text
+                  if not ch.isalpha() and not ch.isdigit()
+                  and ch not in ordinary_punct)
+    if symbols / len(candidate.text) > 0.15:
+        return False
+    # 日本語バイト列を cp1252 で読むと頻出するが、仏・独・西語の
+    # 文章にはまず現れない文字。これらを含む読みは文字化け側と
+    # 判断する（þ=アイスランド語、µ=単位記号、Ð/Þ、±、¸、×、÷）。
+    mojibake_indicators = set("þðµÐÞ±¸×÷")
+    return not any(ch in mojibake_indicators for ch in candidate.text)
 
 
 def _try_decode(raw: bytes, encoding: str) -> CandidateResult:
@@ -262,7 +274,7 @@ def _auto_repair(raw: bytes, target_encoding: str) -> Tuple[str, bool, Optional[
     if (
         best.encoding == "euc_jp"
         and _kana_count(best.text) == 0
-        and (best.had_error or _jp_ratio(best.text) < 1.0)
+        and best.had_error
         and cp932_candidate is not None
         and not cp932_candidate.had_error
         and cp932_candidate.text

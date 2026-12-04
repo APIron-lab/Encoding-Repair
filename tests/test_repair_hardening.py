@@ -174,3 +174,16 @@ def test_short_cp1252_words_unchanged():
         resp = auto(s.encode("cp1252"))
         assert resp.result.fixed_text == s, s
         assert resp.result.changed is False, s
+
+
+def test_mixed_japanese_latin_strings_repair():
+    # Re-review round 3: kana-less kanji + ASCII product-name style
+    # strings are realistic legacy payloads; the plausibility guard
+    # and the halfwidth preference must not steal them.
+    for s, enc in [("東京ABC", "cp932"), ("東京ABC", "euc_jp"),
+                   ("Windows対応", "cp932"), ("Windows対応", "euc_jp"),
+                   ("東京A", "euc_jp"), ("Excel関数", "euc_jp"),
+                   ("製品X200", "euc_jp")]:
+        resp = auto(s.encode(enc))
+        assert resp.result.fixed_text == s, (s, enc)
+        assert resp.result.changed is True, (s, enc)
