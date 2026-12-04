@@ -163,6 +163,14 @@ def _kana_count(text: str) -> int:
     )
 
 
+def _jp_ratio(text: str) -> float:
+    return _jp_count(text) / len(text) if text else 0.0
+
+
+def _has_latin(text: str) -> bool:
+    return any("a" <= ch <= "z" or "A" <= ch <= "Z" for ch in text)
+
+
 def _is_plausible_text(candidate) -> bool:
     """誤りのないデコードで、文字が支配的な「文章らしい」候補か。
 
@@ -254,6 +262,7 @@ def _auto_repair(raw: bytes, target_encoding: str) -> Tuple[str, bool, Optional[
     if (
         best.encoding == "euc_jp"
         and _kana_count(best.text) == 0
+        and (best.had_error or _jp_ratio(best.text) < 1.0)
         and cp932_candidate is not None
         and not cp932_candidate.had_error
         and cp932_candidate.text
@@ -266,7 +275,10 @@ def _auto_repair(raw: bytes, target_encoding: str) -> Tuple[str, bool, Optional[
     # 文章らしく読める入力を、かなを含まない日本語候補で
     # 上書きしない（短い西欧・ギリシャ文字の単語の誤変換防止）。
     if best.encoding in ("cp932", "euc_jp", "iso2022_jp") \
-            and _kana_count(best.text) == 0:
+            and _kana_count(best.text) == 0 \
+            and (best.had_error
+                 or (_jp_ratio(best.text) < 1.0
+                     and _has_latin(best.text))):
         for alt in (utf8_candidate,
                     next((c for c in candidates
                           if c.encoding == "cp1252"), None)):

@@ -144,12 +144,28 @@ def test_greek_words_unchanged():
 
 
 def test_halfwidth_kana_only_cp932():
-    # Re-review N1: pure halfwidth-katakana CP932 must not become
-    # EUC-JP kanji.
-    for s in ["ｶﾀｶﾅﾀﾞｹ", "ﾊﾝｶｸ"]:
-        resp = auto(s.encode("cp932"))
-        assert resp.result.fixed_text == s, s
-        assert resp.result.changed is True, s
+    # Re-review N1: pure halfwidth-katakana CP932 whose EUC reading
+    # is imperfect (odd byte count) must not become EUC-JP kanji.
+    # (Even-length cases such as ﾊﾝｶｸ have two flawless readings
+    # and are a documented ambiguity; see FEATURE-DIFF.md.)
+    resp = auto("ｶﾀｶﾅﾀﾞｹ".encode("cp932"))
+    assert resp.result.fixed_text == "ｶﾀｶﾅﾀﾞｹ"
+    assert resp.result.changed is True
+
+
+def test_kana_less_japanese_words_repair():
+    # Re-review N5/N4: flawless kana-less EUC/CP932 decodes are the
+    # core repair target and must never be overridden by the
+    # plausibility or halfwidth guards.
+    for s, enc in [("日本語", "euc_jp"), ("東京", "euc_jp"),
+                   ("東京大学", "euc_jp"), ("田中", "euc_jp"),
+                   ("山田", "euc_jp"), ("本", "euc_jp"),
+                   ("日本銀行", "euc_jp"), ("東京2026", "euc_jp"),
+                   ("語", "cp932"), ("日本語", "cp932"),
+                   ("日語", "cp932"), ("株式会社", "euc_jp")]:
+        resp = auto(s.encode(enc))
+        assert resp.result.fixed_text == s, (s, enc)
+        assert resp.result.changed is True, (s, enc)
 
 
 def test_short_cp1252_words_unchanged():

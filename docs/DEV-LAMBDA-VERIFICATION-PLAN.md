@@ -10,7 +10,7 @@
 ## 実施手順（デプロイ権限の準備ができてから）
 
 1. 関数 `apiron-factory-dev-encoding-repair` を作成する（Python 3.12、メモリ 256MB、タイムアウト 10 秒、実行ロール `apiron-lambda-execution`、ハンドラ `handler.lambda_handler`）
-2. パッケージ（SHA256 `37ca1859…`、REPRODUCIBILITY.md）をデプロイする
+2. パッケージ（SHA256 `09d2e446…`、REPRODUCIBILITY.md）をデプロイする
 3. 同期 Invoke で計画の6ケース＋コーパス86件を投入し、ローカル結果と全件照合する
 4. 実行時間、メモリ使用量、エラー件数、推定処理原価を取得し、本番（encoding-repair-prod）の構成値と比較する
 5. バージョンを発行し、エイリアス `dev` を向けて同じ確認を繰り返す

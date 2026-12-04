@@ -1,6 +1,6 @@
 # 現行実装（v1）と開発版（v2）の機能差分
 
-対象：現行 `core/encoding_repair.py`（version 0.2.0）／開発版 `core/encoding_repair_v2.py`（version 2.0.0、SHA256 `2a51c65371eefd024f8136f6fc1154bf90361ced4bd0150f812b0f7fbba9859f`）
+対象：現行 `core/encoding_repair.py`（version 0.2.0）／開発版 `core/encoding_repair_v2.py`（version 2.0.0、SHA256 `e1db482a06f5b50bf5200f77d75e6983cff53dd66b40854187ff9984a880c2cf`）
 
 ## 契約の差分
 
@@ -30,3 +30,7 @@
 - 候補の latin1 を cp1252 へ置き換え（0x80–0x9F を C1 制御文字ではなく約物として読む）
 - 入力上限を生バイト 1MiB 相当に設定（Base64 で 1,398,104 文字）。実行時間は入力サイズに対して線形（1MiB で約 0.75 秒）であることを実測
 - manual モードの未知の符号化名は `invalid_encoding_name`、デコード失敗は `decode_error` を返し、changed は実際の変化で判定する
+
+## 既知の曖昧性（第3ラウンド、2026-12-04）
+
+偶数バイトの半角カナ列（例：ﾊﾝｶｸ）には CP932 の半角カナ読みと EUC-JP の漢字読みの双方が誤りなく成立し、バイト列だけでは判別できない。この場合は EUC-JP の読みを返し、誤りのない EUC デコードを半角カナ優先で上書きしない（過去に完全な EUC テキストを壊したための判断）。奇数バイトで EUC 読みが不完全になる場合は CP932 の半角カナ読みを優先する。
