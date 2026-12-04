@@ -187,3 +187,30 @@ def test_mixed_japanese_latin_strings_repair():
         resp = auto(s.encode(enc))
         assert resp.result.fixed_text == s, (s, enc)
         assert resp.result.changed is True, (s, enc)
+
+
+def test_indicator_letters_as_legitimate_input():
+    # User-directed regression (2026-12-04): characters used as
+    # mojibake indicators must not break legitimate inputs that
+    # contain them. Icelandic letters (th, eth) are the canonical
+    # case: the text must come back intact, never converted into
+    # private-use-area garbage.
+    samples = [
+        "Reykjavík er höfuðborg Íslands",
+        "þjóðbúningur og huldufólk",
+        "Þetta er íslenskur texti með þ, ð, Ð og Þ",
+        "Ég ætla að fara til Íslands í sumar",
+    ]
+    for s in samples:
+        resp = auto(s.encode("cp1252"))
+        assert resp.result.fixed_text == s, s
+        assert not any(0xE000 <= ord(ch) <= 0xF8FF
+                       for ch in resp.result.fixed_text), s
+
+
+def test_pua_containing_reading_never_wins():
+    # Bytes crafted so the CP932 reading contains private-use
+    # characters must not be returned as a repair.
+    raw = "Reykjavík".encode("cp1252")
+    resp = auto(raw)
+    assert resp.result.fixed_text == "Reykjavík"

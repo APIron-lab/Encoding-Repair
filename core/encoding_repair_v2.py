@@ -129,13 +129,18 @@ def _score_text(text: str, had_error: bool) -> float:
 
 
 def _bad_ratio(text: str) -> float:
-    """制御文字（タブ/改行以外の C0 と C1）の比率。"""
+    """制御文字（タブ/改行以外の C0 と C1）と私用領域の比率。
+
+    私用領域（U+E000–U+F8FF）が現れる読みは、定義上どこかの
+    デコードが外れているため、常に「悪い読み」として数える。
+    """
     if not text:
         return 0.0
     bad = sum(
         1 for ch in text
         if (ord(ch) < 32 and ch not in ("\t", "\r", "\n"))
         or 0x80 <= ord(ch) <= 0x9F
+        or 0xE000 <= ord(ch) <= 0xF8FF
     )
     return bad / len(text)
 
@@ -191,10 +196,13 @@ def _is_plausible_text(candidate) -> bool:
                   and ch not in ordinary_punct)
     if symbols / len(candidate.text) > 0.15:
         return False
-    # 日本語バイト列を cp1252 で読むと頻出するが、仏・独・西語の
-    # 文章にはまず現れない文字。これらを含む読みは文字化け側と
-    # 判断する（þ=アイスランド語、µ=単位記号、Ð/Þ、±、¸、×、÷）。
-    mojibake_indicators = set("þðµÐÞ±¸×÷")
+    # 日本語バイト列を cp1252 で読むと頻出するが、西欧の文章には
+    # 単独では現れない非文字の記号（µ、±、¸、×、÷、スペーシング
+    # アクセント類）。これらを含む読みは文字化け側と判断する。
+    # þ や ð のような実在言語の文字は対象にしない（アイスランド
+    # 語の正当な入力を守るためで、そちらの競合読みは私用領域の
+    # ペナルティで退ける）。
+    mojibake_indicators = set("µ±¸×÷´¨`")
     return not any(ch in mojibake_indicators for ch in candidate.text)
 
 
