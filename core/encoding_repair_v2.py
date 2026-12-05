@@ -221,6 +221,145 @@ def _try_decode(raw: bytes, encoding: str) -> CandidateResult:
                            had_error=had_error, bad_ratio=_bad_ratio(text))
 
 
+
+# --- ISO-2022-JP 構造判定（強い証拠と混在・破損の切り分け） ---
+#
+# 背景: ISO-2022-JP のバイト列は UTF-8 としてもデコード可能なため、
+# ASCII が多い入力では iso2022_jp 候補のスコアが utf-8 と僅差になり、
+# margin で不採用となって ESC シーケンスが残ったまま status="ok" で
+# 返る問題があった (PR #2 discussion_r4794468599)。
+# 対策として、スコア競争の前にバイト列の構造を見る:
+#   - 有効な切替シーケンスで完結する入力は「強い証拠」として
+#     margin を迂回して iso2022_jp を採用する
+#   - 切替の痕跡があるのに構造が壊れている・他のバイトと混在する
+#     入力は、どの候補も採用せず low_confidence で見送る
+#     (had_error な候補を採用してバイトを欠落させる事故の防止が優先)
+
+# 認識する切替シーケンス: JIS X 0208 への指定と、ASCII / JIS X 0201
+# Roman への指定のみ。Python の iso2022_jp コーデックが strict に
+# 受け付ける範囲に合わせる (ESC ( I や ESC $ ( D は対象外)。
+_JIS_ENTER_SEQS = (b"\x1b$B", b"\x1b$@", b"\x1b$(B", b"\x1b$(@")
+_JIS_EXIT_SEQS = {b"\x1b(B": "ascii", b"\x1b(J": "roman"}
+
+
+def _iso2022jp_structure(raw: bytes) -> dict:
+    """ISO-2022-JP らしいバイト列の構造を走査して返す。
+
+    has_marker: ESC $ で始まる指定シーケンス (断片を含む) があるか
+    has_8bit: 8 ビットバイトを含むか
+    strict_ok: iso2022_jp の strict デコードが成功するか
+    unknown_esc: 認識できない / 途中で切れた ESC シーケンスがあるか
+    segments: JIS X 0208 区間の数
+    jis_content_bytes: 区間内バイト数の合計
+    has_empty_segment: 中身のない区間があるか
+    jis_spans_newline: 区間が改行をまたぐか (RFC 1468 では行末は ASCII)
+    end_state: 終端の状態 ("ascii" / "roman" / "jis")
+    """
+    info = {
+        # 痕跡の検出は JIS X 0208 の指定シーケンスそのものに限る。
+        # 生の ESC $ 部分文字列で拾うと ISO-2022-KR (ESC $ ) C) など
+        # 他の ISO-2022 系まで対象になってしまう。末尾で切れた
+        # 指定の断片 (ESC $ / ESC $ ( で終わる入力) も痕跡に含める。
+        "has_marker": (
+            any(seq in raw for seq in _JIS_ENTER_SEQS)
+            or raw.endswith(b"\x1b$")
+            or raw.endswith(b"\x1b$(")
+        ),
+        "has_8bit": any(b >= 0x80 for b in raw),
+        "strict_ok": False,
+        "unknown_esc": False,
+        "segments": 0,
+        "jis_content_bytes": 0,
+        "has_empty_segment": False,
+        "jis_spans_newline": False,
+        "jis_out_of_range": False,
+        "end_state": "ascii",
+    }
+    try:
+        raw.decode("iso2022_jp", errors="strict")
+        info["strict_ok"] = True
+    except (UnicodeDecodeError, UnicodeError):
+        info["strict_ok"] = False
+
+    state = "ascii"
+    seg_bytes = 0
+    i = 0
+    while i < len(raw):
+        if raw[i] == 0x1B:
+            seq4 = raw[i:i + 4]
+            seq3 = raw[i:i + 3]
+            if seq4 in _JIS_ENTER_SEQS or seq3 in _JIS_ENTER_SEQS:
+                if state == "jis" and seg_bytes == 0:
+                    info["has_empty_segment"] = True
+                state = "jis"
+                info["segments"] += 1
+                seg_bytes = 0
+                i += 4 if seq4 in _JIS_ENTER_SEQS else 3
+                continue
+            if seq3 in _JIS_EXIT_SEQS:
+                if state == "jis" and seg_bytes == 0:
+                    info["has_empty_segment"] = True
+                state = _JIS_EXIT_SEQS[seq3]
+                seg_bytes = 0
+                i += 3
+                continue
+            info["unknown_esc"] = True
+            i += 1
+            continue
+        if state == "jis":
+            if raw[i] in (0x0A, 0x0D):
+                info["jis_spans_newline"] = True
+            if not 0x21 <= raw[i] <= 0x7E:
+                # JIS X 0208 の区間内バイトは 0x21-0x7E のはず。
+                # 制御文字などは strict デコードを素通りしても
+                # 日本語の証拠には数えない。
+                info["jis_out_of_range"] = True
+            seg_bytes += 1
+            info["jis_content_bytes"] += 1
+        i += 1
+    if state == "jis" and info["segments"] > 0 and seg_bytes == 0:
+        info["has_empty_segment"] = True
+    info["end_state"] = state
+    return info
+
+
+def _has_strong_iso2022jp_evidence(info: dict) -> bool:
+    """margin を迂回できる「強い証拠」かどうか。
+
+    条件をすべて満たす場合のみ:
+    - 7 ビットバイト列で、全文が strict にデコードできる
+    - 未知・途中切れの ESC がない
+    - 非空の JIS X 0208 区間が実際にあり、改行をまたがない
+    - 終端が ASCII 状態 (JIS 区間のまま、または Roman のまま
+      EOF を迎える入力は、RFC 1468 の文末条件を満たさないため
+      強い証拠から外す。不完全な入力の救済より誤変換の回避を優先)
+    """
+    return (
+        not info["has_8bit"]
+        and info["strict_ok"]
+        and not info["unknown_esc"]
+        and info["segments"] >= 1
+        and info["jis_content_bytes"] >= 2
+        and not info["has_empty_segment"]
+        and not info["jis_spans_newline"]
+        and not info["jis_out_of_range"]
+        and info["end_state"] == "ascii"
+    )
+
+
+def _lossless_fallback_text(raw: bytes) -> str:
+    """バイトを欠落させずに返すためのフォールバック文字列。
+
+    strict UTF-8 で読める入力はそのまま返す。読めない入力は
+    errors="ignore" で間引かず、バイトと 1 対 1 に対応する
+    latin1 で返す (可逆性を保つための最終手段)。
+    """
+    try:
+        return raw.decode("utf-8", errors="strict")
+    except (UnicodeDecodeError, UnicodeError):
+        return raw.decode("latin1")
+
+
 def _auto_repair(raw: bytes, target_encoding: str) -> Tuple[str, bool, Optional[str], float, str]:
     """
     Auto モードの中核ロジック。
@@ -247,6 +386,40 @@ def _auto_repair(raw: bytes, target_encoding: str) -> Tuple[str, bool, Optional[
         except Exception:
             fallback_text = ""
         return fallback_text, False, None, 0.0, "no_meaningful_output"
+
+    # ISO-2022-JP の構造判定を、スコア競争より前に行う。
+    # 切替シーケンスの痕跡がある入力は、構造の健全さで先に振り分ける:
+    # 強い証拠があれば margin を迂回して採用し、混在・破損なら
+    # どの候補も採用せず low_confidence で見送る (欠落防止が優先)。
+    # 痕跡のない入力 (通常の UTF-8 / EUC-JP / CP932、ANSI カラー
+    # 付きログなど) は従来のスコア判定のまま変わらない。
+    iso_info = _iso2022jp_structure(raw)
+    if iso_info["has_marker"]:
+        iso_candidate = next(
+            (c for c in candidates if c.encoding == "iso2022_jp"), None)
+        if (
+            iso_candidate is not None
+            and _has_strong_iso2022jp_evidence(iso_info)
+            and _jp_count(iso_candidate.text) >= 1
+        ):
+            score = max(iso_candidate.score, 0.6)
+            return (iso_candidate.text,
+                    iso_candidate.text != utf8_candidate.text,
+                    f"iso2022_jp->{target_encoding}", score, "ok")
+        if (
+            iso_info["has_8bit"]
+            or not iso_info["strict_ok"]
+            or iso_info["unknown_esc"]
+        ):
+            # 混在・破損が確定している入力だけを見送る。欠落防止が
+            # 優先で、had_error な候補の採用による化け・欠けを防ぐ。
+            return (_lossless_fallback_text(raw), False, None,
+                    -0.8, "low_confidence")
+        # それ以外 (終端が Roman / JIS のまま、空区間を含む、区間が
+        # 改行をまたぐ等) は「強い証拠ではない」だけであり、修復の
+        # 禁止ではない。strict に復号できる入力は従来のスコア判定に
+        # 委ねる (強い証拠の条件は margin 迂回の基準であって、
+        # スコア判定そのものへの拒否権ではない)。
 
     # スコア差で安全判定
     margin = 0.15  # UTF-8 と比べてこれ以上改善していれば変更を採用
